@@ -483,7 +483,14 @@
     }
 
     var lines = ["Здравствуйте! Хочу забронировать столик в кафе «Шахин»."];
-    var dateText = formatDateRu(get("date"));
+    var bookingDay = get("date");
+    // Время после полуночи относится к ночи после выбранной даты.
+    if (bookingDay && /^00:/.test(get("time"))) {
+      var parts = bookingDay.split("-").map(Number);
+      var nextDay = new Date(parts[0], parts[1] - 1, parts[2] + 1, 12);
+      bookingDay = nextDay.getFullYear() + "-" + pad2(nextDay.getMonth() + 1) + "-" + pad2(nextDay.getDate());
+    }
+    var dateText = formatDateRu(bookingDay);
     if (dateText) lines.push("Дата: " + dateText);
     if (get("time")) lines.push("Время: " + get("time"));
     if (guestsText) lines.push("Гостей: " + guestsText);
