@@ -505,9 +505,14 @@
                 <option value="В банкетном зале">В банкетном зале</option>
               </select>
             </div>
-            <div class="field">
+            <div class="field booking-date">
               <label for="bk-date">Дата</label>
+              <div class="booking-date__quick" role="group" aria-label="Быстрый выбор даты" hidden>
+                <button type="button" data-booking-day="0" aria-pressed="false">Сегодня</button>
+                <button type="button" data-booking-day="1" aria-pressed="false">Завтра</button>
+              </div>
               <input id="bk-date" name="date" type="date" required>
+              <p class="field__hint">Для другой даты нажмите на поле или значок календаря.</p>
             </div>
             <div class="field">
               <label for="bk-time">Время</label>

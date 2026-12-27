@@ -1346,6 +1346,28 @@ section[id] { scroll-margin-top: 70px; } /* = высота сжатой шапк
 .field input:user-invalid,
 .field select:user-invalid { border-color: #9c2b2b; }
 .field__hint { font-size: 11px; line-height: 1.5; color: var(--muted); }
+.booking-date__quick { display: flex; gap: 6px; }
+.booking-date__quick[hidden] { display: none; }
+.booking-date__quick button {
+  flex: 1;
+  min-height: 36px;
+  padding: 5px 8px;
+  border: 1px solid var(--surface-line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.booking-date__quick button[aria-pressed="true"] {
+  background: #4a0f1d;
+  border-color: #4a0f1d;
+  color: #fff4df;
+}
+.booking-date__quick button:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 2px; }
+.booking-date input[type="date"] { cursor: pointer; min-width: 0; }
 
 .booking__submit {
   display: flex;

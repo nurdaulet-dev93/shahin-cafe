@@ -506,7 +506,39 @@
   }
 
   if (bookingForm) {
-    if (bookingDate) bookingDate.min = isoToday();
+    if (bookingDate) {
+      bookingDate.min = isoToday();
+      var quickDays = bookingForm.querySelector(".booking-date__quick");
+      if (quickDays) {
+        quickDays.hidden = false;
+        var dayButtons = Array.prototype.slice.call(quickDays.querySelectorAll("[data-booking-day]"));
+        function syncDayButtons() {
+          dayButtons.forEach(function (button) {
+            var day = new Date();
+            day.setDate(day.getDate() + Number(button.getAttribute("data-booking-day")));
+            var iso = day.getFullYear() + "-" + pad2(day.getMonth() + 1) + "-" + pad2(day.getDate());
+            button.setAttribute("aria-pressed", String(bookingDate.value === iso));
+          });
+        }
+        dayButtons.forEach(function (button) {
+          button.addEventListener("click", function () {
+            var day = new Date();
+            day.setDate(day.getDate() + Number(button.getAttribute("data-booking-day")));
+            bookingDate.min = isoToday();
+            bookingDate.value = day.getFullYear() + "-" + pad2(day.getMonth() + 1) + "-" + pad2(day.getDate());
+            bookingDate.dispatchEvent(new Event("change", { bubbles: true }));
+          });
+        });
+        bookingDate.addEventListener("change", syncDayButtons);
+        bookingDate.addEventListener("input", syncDayButtons);
+        syncDayButtons();
+      }
+      bookingDate.addEventListener("click", function () {
+        if (typeof bookingDate.showPicker === "function") {
+          try { bookingDate.showPicker(); } catch (err) { /* обычный ввод остаётся доступным */ }
+        }
+      });
+    }
     bookingForm.addEventListener("submit", function (e) {
       e.preventDefault();
       if (typeof bookingForm.reportValidity === "function" && !bookingForm.reportValidity()) return;
