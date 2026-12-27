@@ -8,6 +8,7 @@
 
   var doc = document;
   var root = doc.documentElement;
+  root.classList.remove("no-js");
   root.classList.add("js");
 
   var prefersReduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -141,7 +142,18 @@
   var titleEl = doc.querySelector("[data-menu-title]");
   var countEl = doc.querySelector("[data-menu-count]");
   var catNoteEl = doc.querySelector("[data-menu-catnote]");
+  var noticeEl = doc.querySelector("[data-menu-notice]");
+  var noticeTextEl = doc.querySelector("[data-menu-notice-text]");
   var currentCat = categories.length ? categories[0].id : null;
+
+  if (noticeEl && noticeTextEl) {
+    if (MENU.notice) {
+      noticeTextEl.textContent = MENU.notice;
+      noticeEl.hidden = false;
+    } else {
+      noticeEl.hidden = true;
+    }
+  }
 
   function money(value) {
     return numberFormat.format(value) + " ₸";
@@ -483,14 +495,7 @@
     }
 
     var lines = ["Здравствуйте! Хочу забронировать столик в кафе «Шахин»."];
-    var bookingDay = get("date");
-    // Время после полуночи относится к ночи после выбранной даты.
-    if (bookingDay && /^00:/.test(get("time"))) {
-      var parts = bookingDay.split("-").map(Number);
-      var nextDay = new Date(parts[0], parts[1] - 1, parts[2] + 1, 12);
-      bookingDay = nextDay.getFullYear() + "-" + pad2(nextDay.getMonth() + 1) + "-" + pad2(nextDay.getDate());
-    }
-    var dateText = formatDateRu(bookingDay);
+    var dateText = formatDateRu(get("date"));
     if (dateText) lines.push("Дата: " + dateText);
     if (get("time")) lines.push("Время: " + get("time"));
     if (guestsText) lines.push("Гостей: " + guestsText);
@@ -502,39 +507,7 @@
   }
 
   if (bookingForm) {
-    if (bookingDate) {
-      bookingDate.min = isoToday();
-      var quickDays = bookingForm.querySelector(".booking-date__quick");
-      if (quickDays) {
-        quickDays.hidden = false;
-        var dayButtons = Array.prototype.slice.call(quickDays.querySelectorAll("[data-booking-day]"));
-        function syncDayButtons() {
-          dayButtons.forEach(function (button) {
-            var day = new Date();
-            day.setDate(day.getDate() + Number(button.getAttribute("data-booking-day")));
-            var iso = day.getFullYear() + "-" + pad2(day.getMonth() + 1) + "-" + pad2(day.getDate());
-            button.setAttribute("aria-pressed", String(bookingDate.value === iso));
-          });
-        }
-        dayButtons.forEach(function (button) {
-          button.addEventListener("click", function () {
-            var day = new Date();
-            day.setDate(day.getDate() + Number(button.getAttribute("data-booking-day")));
-            bookingDate.min = isoToday();
-            bookingDate.value = day.getFullYear() + "-" + pad2(day.getMonth() + 1) + "-" + pad2(day.getDate());
-            bookingDate.dispatchEvent(new Event("change", { bubbles: true }));
-          });
-        });
-        bookingDate.addEventListener("change", syncDayButtons);
-        bookingDate.addEventListener("input", syncDayButtons);
-        syncDayButtons();
-      }
-      bookingDate.addEventListener("click", function () {
-        if (typeof bookingDate.showPicker === "function") {
-          try { bookingDate.showPicker(); } catch (err) { /* обычный ввод остаётся доступным */ }
-        }
-      });
-    }
+    if (bookingDate) bookingDate.min = isoToday();
     bookingForm.addEventListener("submit", function (e) {
       e.preventDefault();
       if (typeof bookingForm.reportValidity === "function" && !bookingForm.reportValidity()) return;
