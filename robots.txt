@@ -1,0 +1,7 @@
+# robots.txt для кафе «Шахин»
+# ПЕРЕД ПУБЛИКАЦИЕЙ замените ВАШ-ДОМЕН на реальный адрес сайта (см. README).
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ВАШ-ДОМЕН/sitemap.xml

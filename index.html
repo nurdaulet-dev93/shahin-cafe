@@ -1,46 +1,134 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Кафе «Шахин» — восточная кухня и гриль в Шымкенте</title>
-  <meta name="description" content="Кафе «Шахин» в Шымкенте — гриль и кебабы на углях, плов, манты, самса и ароматный чай. ул. Абдулла Махмудова, 43. Ежедневно 10:00–23:00. Бронь столика: +7 705 696 61 63.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- =====================================================================
+       Кафе «ШАХИН» · Шымкент, ул. Абдулла Махмудова, 43
+       Статический сайт без сборщиков и зависимостей.
+       Перед публикацией на своём домене (см. README, раздел «Запуск»):
+         1) canonical и og:url ниже
+         2) og:image / twitter:image — на абсолютный адрес
+         3) JSON-LD внизу страницы: поле "url" и абсолютные адреса картинок
+         4) sitemap.xml и robots.txt
+       ===================================================================== -->
+  <title>Кафе «Шахин» в Шымкенте — шашлыки на углях, плов, банкетный зал</title>
+  <meta name="description" content="Кафе «Шахин» на ул. Абдулла Махмудова, 43 в Шымкенте: шашлыки и кебаб на углях, плов, манты, бешбармак, банкетный зал, летняя веранда и топчан. Ежедневно 10:00–23:00. Бронь столика в WhatsApp: +7 705 696 61 63.">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#4A0F1D">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- canonical и og:url — раскомментируйте и подставьте домен после привязки:
+  <link rel="canonical" href="https://ВАШ-ДОМЕН/">
+  <meta property="og:url" content="https://ВАШ-ДОМЕН/">
+  -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Кафе «Шахин»">
+  <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Кафе «Шахин» — восточная кухня и гриль в Шымкенте">
-  <meta property="og:description" content="Гриль на углях, кебабы, плов, манты и ароматный чай. ул. Абдулла Махмудова, 43, Шымкент.">
-  <meta property="og:image" content="assets/img/hero-dish.webp">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234A0F1D'/%3E%3Cg fill='none' stroke='%23C9A24B' stroke-width='3'%3E%3Crect x='17' y='17' width='30' height='30'/%3E%3Crect x='17' y='17' width='30' height='30' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <meta property="og:description" content="Шашлыки на углях, казан-кебаб, плов, манты и бешбармак. Банкетный зал, летняя веранда и топчан. ул. Абдулла Махмудова, 43. Бронь столика в WhatsApp.">
+  <!-- ПЕРЕД ПУБЛИКАЦИЕЙ: замените на абсолютный адрес assets/img/og-cover.jpg (1200×630) -->
+  <meta property="og:image" content="assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Шашлык, салат и соусы на столе в кафе «Шахин»">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Кафе «Шахин» — восточная кухня и гриль в Шымкенте">
+  <meta name="twitter:description" content="Шашлыки на углях, казан-кебаб, плов, бешбармак, банкетный зал и летняя веранда. ул. Абдулла Махмудова, 43.">
+  <meta name="twitter:image" content="assets/img/og-cover.jpg">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preload" href="assets/fonts/playfair-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair-italic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "@id": "#restaurant",
+    "name": "Кафе «Шахин»",
+    "alternateName": "Шахин",
+    "description": "Кафе восточной, европейской и национальной кухни в Шымкенте: шашлыки и кебаб на углях, первые блюда, салаты, плов, манты, бешбармак. Банкетный зал, летняя веранда, топчан, еда навынос и доставка.",
+    "image": [
+      "assets/img/og-cover.jpg",
+      "assets/img/hero-shashlik-1250.webp",
+      "assets/img/about-hall-760.webp"
+    ],
+    "telephone": "+77056966163",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ул. Абдулла Махмудова, 43",
+      "addressLocality": "Шымкент",
+      "addressRegion": "Абайский район",
+      "addressCountry": "KZ"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 42.343035, "longitude": 69.519711 },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "10:00",
+      "closes": "23:00"
+    }],
+    "servesCuisine": ["Восточная", "Европейская", "Национальная"],
+    "acceptsReservations": "https://wa.me/77056966163",
+    "sameAs": [
+      "https://www.instagram.com/shahin_cafe/",
+      "https://2gis.kz/shymkent/firm/70000001054634658",
+      "https://yandex.kz/maps/ru/org/shahin/123924590851/"
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "bestRating": "5",
+      "ratingCount": "20",
+      "description": "Оценка и количество отзывов в 2ГИС на момент публикации"
+    }
+  }
+  </script>
 </head>
-<body>
-  <a class="skip-link" href="#main">К содержанию</a>
+<body id="top">
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
 
   <!-- Спрайт иконок -->
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.4a12 12 0 006.1 6.1l1.4-2 4 1.5v3a2 2 0 01-2.2 2A17.5 17.5 0 014.5 5.7 2 2 0 016.5 3.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.4a12 12 0 006.1 6.1l1.4-2 4 1.5v3a2 2 0 01-2.2 2A17.5 17.5 0 014.5 5.7 2 2 0 016.5 3.5z" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
     <symbol id="i-star8" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="12" y="12" width="24" height="24"/><rect x="12" y="12" width="24" height="24" transform="rotate(45 24 24)"/></g></symbol>
-    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.7-1.2A9 9 0 1012 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8.5c-.3 0-.7.1-.9.5-.3.5-.9 1.4-.9 2.6 0 1.3.9 2.5 1 2.7.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.3l-1.8-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.4.2-.7.1a6 6 0 01-2.6-2.3c-.2-.3 0-.5.1-.7l.6-.7c.2-.2.2-.4.3-.7l-.9-2.1c-.2-.5-.5-.4-.7-.4z" fill="currentColor"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3s6 5 6 10a6 6 0 01-12 0c0-2 1-3.6 2-5 .5 1.2 1.6 2 2.5 2.2C10.2 8 10.8 5 12 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
-    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 016 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M9 3h6l3 7H6l3-7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 10v4M14 10v4M8 17h8M10 21h4M12 14v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.7-1.2A9 9 0 1012 3z" stroke-linejoin="round"/><path d="M9 8.5c-.3 0-.7.1-.9.5-.3.5-.9 1.4-.9 2.6 0 1.3.9 2.5 1 2.7.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.3l-1.8-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.4.2-.7.1a6 6 0 01-2.6-2.3c-.2-.3 0-.5.1-.7l.6-.7c.2-.2.2-.4.3-.7l-.9-2.1c-.2-.5-.5-.4-.7-.4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-hall" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9.5L12 5l7 4.5V21M9.5 21v-5.5h5V21M5 12.5h14"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+    <symbol id="i-tapchan" viewBox="0 0 24 24"><path d="M3 19v-5.5A2.5 2.5 0 015.5 11h13a2.5 2.5 0 012.5 2.5V19M3 16.5h18M7.5 11V8.5A2.5 2.5 0 0110 6h4a2.5 2.5 0 012.5 2.5V11M6 19v1.5M18 19v1.5"/></symbol>
+    <symbol id="i-scooter" viewBox="0 0 24 24"><circle cx="6" cy="17" r="2.8"/><circle cx="18" cy="17" r="2.8"/><path d="M8.8 17h6.4M11 6h3l2 8.5M11 6L9 14.5M11 9.5h4.5M17 6h2"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12h-11l-1-12z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></symbol>
+    <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M7 3v7.5a2 2 0 004 0V3M9 3v18M16.5 3c-1.5 1.6-2 3.7-2 6.5 0 1.7.7 2.7 2 2.7V21"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><path d="M20.5 3.5L3.5 10.8l6.8 2.4 2.4 6.8 7.8-16.5z" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   </svg>
 
   <div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
 
+  <!-- ХЕДЕР -->
   <header class="header" data-header>
     <div class="container header__inner">
-      <a class="brand" href="#top" aria-label="Кафе Шахин — на главную">
+      <a class="brand" href="#top" aria-label="Кафе «Шахин» — на главную">
         <svg class="brand__mark" aria-hidden="true"><use href="#i-star8"/></svg>
         <span class="brand__text">
           <span class="brand__name">ШАХИН</span>
@@ -52,367 +140,543 @@
         <a href="#menu">Меню</a>
         <a href="#gallery">Галерея</a>
         <a href="#about">О кафе</a>
+        <a href="#booking">Бронирование</a>
         <a href="#contacts">Контакты</a>
       </nav>
 
       <div class="header__actions">
         <a class="header__phone" href="tel:+77056966163">+7 705 696 61 63</a>
-        <a class="btn btn--gold btn--sm" href="https://wa.me/77056966163?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B2%20%D0%BA%D0%B0%D1%84%D0%B5%20%C2%AB%D0%A8%D0%B0%D1%85%D0%B8%D0%BD%C2%BB." target="_blank" rel="noopener">
-          <span>Заказать столик</span>
-        </a>
-        <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobile-nav" data-burger>
+        <a class="btn btn--gold btn--sm header__cta" href="#booking">Забронировать</a>
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav" data-burger>
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <div class="mobile-nav" id="mobile-nav" data-mobile-nav aria-hidden="true">
+  <!-- МОБИЛЬНОЕ МЕНЮ -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true" inert data-mobile-nav>
     <div class="mobile-nav__inner">
       <nav aria-label="Мобильная навигация">
         <a href="#menu" data-mobile-link><span>01</span>Меню</a>
         <a href="#gallery" data-mobile-link><span>02</span>Галерея</a>
         <a href="#about" data-mobile-link><span>03</span>О кафе</a>
-        <a href="#contacts" data-mobile-link><span>04</span>Контакты</a>
+        <a href="#booking" data-mobile-link><span>04</span>Бронирование</a>
+        <a href="#contacts" data-mobile-link><span>05</span>Контакты</a>
       </nav>
       <div class="mobile-nav__footer">
-        <a class="btn btn--gold" href="https://wa.me/77056966163?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B2%20%D0%BA%D0%B0%D1%84%D0%B5%20%C2%AB%D0%A8%D0%B0%D1%85%D0%B8%D0%BD%C2%BB." target="_blank" rel="noopener">
-          <svg class="icon icon--sm"><use href="#i-whatsapp"/></svg>
-          <span>Заказать столик</span>
+        <a class="btn btn--gold" href="#booking" data-mobile-link>
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>
+          <span>Забронировать столик</span>
         </a>
         <a class="mobile-nav__phone" href="tel:+77056966163">+7 705 696 61 63</a>
-        <p>Ежедневно 10:00–23:00 · ул. Абдулла Махмудова, 43</p>
+        <p>Ежедневно 10:00–23:00<br>ул. Абдулла Махмудова, 43, Шымкент</p>
       </div>
     </div>
   </div>
 
-  <main id="main">
-    <span id="top"></span>
+  <main id="main" tabindex="-1">
 
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div class="hero__text">
-          <p class="eyebrow eyebrow--light" data-reveal>
-            <svg class="icon icon--sm"><use href="#i-star8"/></svg>
-            Восточная кухня · гриль на углях · Шымкент
+          <p class="eyebrow eyebrow--light">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-star8"/></svg>
+            Восточная кухня · Шымкент
           </p>
-          <h1 class="hero__title" data-reveal>Вкус Востока<br>в сердце <em>Шымкента</em></h1>
-          <p class="hero__lead" data-reveal>Кафе «Шахин» — щедрые кебабы и шашлыки на углях, плов, манты и ароматный чай. Қош келдіңіз — у нас сытно, уютно и по-домашнему.</p>
-          <div class="hero__cta" data-reveal>
+          <h1 class="hero__title" id="hero-title">Вкус Востока<br>в сердце <em>Шымкента</em></h1>
+          <p class="hero__lead">«Шахин» — кафе восточной, европейской и национальной кухни. Шашлыки и кебаб на углях, плов, манты, бешбармак, банкетный зал, летняя веранда и топчан.</p>
+          <div class="hero__cta">
             <a class="btn btn--gold" href="#menu">
               <span>Посмотреть меню</span>
-              <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-down"/></svg>
             </a>
-            <a class="btn btn--ghost" href="https://wa.me/77056966163?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B2%20%D0%BA%D0%B0%D1%84%D0%B5%20%C2%AB%D0%A8%D0%B0%D1%85%D0%B8%D0%BD%C2%BB." target="_blank" rel="noopener">
-              <svg class="icon icon--sm"><use href="#i-whatsapp"/></svg>
-              <span>Заказать столик</span>
+            <a class="btn btn--ghost" href="#booking">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>
+              <span>Забронировать столик</span>
             </a>
           </div>
-          <ul class="hero__meta" data-reveal>
-            <li><svg class="icon icon--sm"><use href="#i-pin"/></svg>ул. Абдулла Махмудова, 43</li>
-            <li><svg class="icon icon--sm"><use href="#i-clock"/></svg>Ежедневно 10:00–23:00</li>
-            <li><svg class="icon icon--sm"><use href="#i-phone"/></svg>+7 705 696 61 63</li>
+          <ul class="hero__meta">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg>ул. Абдулла Махмудова, 43</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>Ежедневно 10:00–23:00</li>
+            <li><a href="tel:+77056966163"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg>+7 705 696 61 63</a></li>
           </ul>
         </div>
 
-        <figure class="hero__media" data-reveal>
-          <div class="hero__arch">
-            <img class="hero__img" src="assets/img/hero-dish.webp" alt="Кебаб на углях — фирменное блюдо кафе «Шахин»" width="1600" height="1235" fetchpriority="high">
-          </div>
-          <span class="hero__stamp" aria-hidden="true">
-            <svg><use href="#i-star8"/></svg>
-          </span>
-        </figure>
+        <div class="hero__media">
+          <figure class="hero__photo arch">
+            <img class="hero__img"
+                 src="assets/img/hero-shashlik-1250.webp"
+                 srcset="assets/img/hero-shashlik-560.webp 560w, assets/img/hero-shashlik-900.webp 900w, assets/img/hero-shashlik-1250.webp 1250w"
+                 sizes="(max-width: 1024px) 92vw, 44vw"
+                 width="1250" height="1000" fetchpriority="high" decoding="async"
+                 alt="Шашлык на шампуре, свежий салат и соусы на столе в кафе «Шахин»">
+          </figure>
+          <p class="hero__rating">
+            <span class="hero__score">4.9</span>
+            <span class="hero__rating-text">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg>
+              рейтинг в 2ГИС<br>20 отзывов
+            </span>
+          </p>
+          <span class="hero__stamp" aria-hidden="true"><svg><use href="#i-star8"/></svg></span>
+        </div>
       </div>
     </section>
 
-    <!-- Бегущая строка -->
+    <!-- БЕГУЩАЯ СТРОКА -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
-        <span>Гриль на углях</span><i></i><span>Кебабы</span><i></i><span>Плов</span><i></i><span>Манты</span><i></i><span>Самса</span><i></i><span>Ароматный чай</span><i></i>
-        <span>Гриль на углях</span><i></i><span>Кебабы</span><i></i><span>Плов</span><i></i><span>Манты</span><i></i><span>Самса</span><i></i><span>Ароматный чай</span><i></i>
+        <div class="ticker__group">
+          <span>Шашлыки на углях</span><i></i><span>Казан-кебаб</span><i></i><span>Плов</span><i></i><span>Манты</span><i></i><span>Бешбармак</span><i></i><span>Горячие салаты</span><i></i><span>Банкетный зал</span><i></i><span>Летняя веранда</span><i></i>
+        </div>
+        <div class="ticker__group">
+          <span>Шашлыки на углях</span><i></i><span>Казан-кебаб</span><i></i><span>Плов</span><i></i><span>Манты</span><i></i><span>Бешбармак</span><i></i><span>Горячие салаты</span><i></i><span>Банкетный зал</span><i></i><span>Летняя веранда</span><i></i>
+        </div>
       </div>
     </div>
 
     <!-- МЕНЮ -->
-    <section class="section menu" id="menu">
+    <section class="section menu" id="menu" aria-labelledby="menu-title">
       <div class="container">
-        <div class="section__head">
+        <header class="section__head">
           <p class="eyebrow" data-reveal><span>01</span> Меню</p>
-          <h2 class="h2" data-reveal>Готовим <em>на углях</em></h2>
-          <p class="section__note" data-reveal>Кебабы, шашлыки, плов и свежая выпечка. Меню показано в ознакомительном виде — состав и цены уточняйте, пришлём актуальный список.</p>
-        </div>
+          <h2 class="h2" id="menu-title" data-reveal>От шашлыка <em>до бешбармака</em></h2>
+          <p class="section__note" data-reveal>Шашлыки и кебаб на углях, сытные первые блюда, салаты, горячее и заказные блюда для большой компании. Выберите раздел — состав и цены перед вами.</p>
+        </header>
 
-        <div class="tabs" role="tablist" aria-label="Категории меню" data-tabs data-reveal></div>
+        <p class="menu__notice" role="note" data-menu-notice hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <span data-menu-notice-text></span>
+        </p>
 
-        <div class="menu__panel" data-reveal>
-          <figure class="menu__photo arch">
-            <img data-menu-img src="assets/img/cat-grill.webp" alt="" width="1000" height="750">
-          </figure>
-          <ul class="menu__list" data-menu-list></ul>
+        <div class="tabs" role="tablist" aria-label="Разделы меню" data-tabs data-reveal></div>
+
+        <div class="menu__panel">
+          <aside class="menu__aside" data-reveal>
+            <figure class="menu__photo arch">
+              <img src="assets/img/menu-fish-720.webp"
+                   srcset="assets/img/menu-fish-480.webp 480w, assets/img/menu-fish-720.webp 720w"
+                   sizes="(max-width: 1024px) 70vw, 30vw"
+                   width="720" height="960" loading="lazy" decoding="async"
+                   alt="Жареная рыба на праздничной тарелке — фото из кафе «Шахин»">
+            </figure>
+            <p class="menu__photo-cap">Фото из карточки кафе «Шахин»</p>
+          </aside>
+
+          <div class="menu__main" data-reveal>
+            <div class="menu__bar">
+              <h3 class="menu__cat-title" id="menu-panel-title" data-menu-title>Меню</h3>
+              <span class="menu__count" data-menu-count></span>
+            </div>
+            <p class="menu__cat-note" data-menu-catnote hidden></p>
+            <ul class="menu__list" id="menu-panel" role="tabpanel" tabindex="0" aria-labelledby="menu-panel-title" data-menu-list></ul>
+            <noscript>
+              <p class="menu__noscript">Меню и цены подгружаются скриптом. Чтобы уточнить актуальные цены и наличие блюд, позвоните по телефону <a href="tel:+77056966163">+7 705 696 61 63</a> или напишите в <a href="https://wa.me/77056966163" target="_blank" rel="noopener">WhatsApp</a>.</p>
+            </noscript>
+          </div>
         </div>
 
         <div class="menu__foot" data-reveal>
-          <p class="menu__note">Цены и состав блюд уточняйте у нас — меню регулярно обновляется.</p>
-          <a class="btn btn--dark btn--sm" href="https://wa.me/77056966163?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BC%D0%B5%D0%BD%D1%8E%20%D0%BA%D0%B0%D1%84%D0%B5%20%C2%AB%D0%A8%D0%B0%D1%85%D0%B8%D0%BD%C2%BB." target="_blank" rel="noopener">
-            <svg class="icon icon--sm"><use href="#i-whatsapp"/></svg>
-            <span>Запросить меню</span>
-          </a>
+          <p class="menu__footnote">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"/></svg>
+            <span>Цены и состав блюд могут меняться — актуальные уточняйте в WhatsApp или по телефону. Блюда из раздела «Заказные блюда» готовят на заказ, время приготовления уточняйте при бронировании.</span>
+          </p>
+          <div class="menu__foot-actions">
+            <a class="btn btn--dark btn--sm" href="https://wa.me/77056966163?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%86%D0%B5%D0%BD%D1%8B%20%D0%B8%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B5%20%D0%B1%D0%BB%D1%8E%D0%B4%20%D0%B8%D0%B7%20%D0%BC%D0%B5%D0%BD%D1%8E%20%D0%BA%D0%B0%D1%84%D0%B5%20%C2%AB%D0%A8%D0%B0%D1%85%D0%B8%D0%BD%C2%BB." target="_blank" rel="noopener">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span>Уточнить цены в WhatsApp</span>
+            </a>
+            <a class="btn btn--line btn--sm" href="tel:+77056966163">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg>
+              <span>Позвонить</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ГАЛЕРЕЯ -->
-    <section class="section gallery" id="gallery">
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
       <div class="container">
-        <div class="section__head section__head--light">
-          <p class="eyebrow eyebrow--light" data-reveal><span>02</span> Галерея</p>
-          <h2 class="h2 h2--light" data-reveal>Атмосфера <em>и блюда</em></h2>
-        </div>
+        <header class="section__head section__head--split">
+          <div>
+            <p class="eyebrow eyebrow--light" data-reveal><span>02</span> Галерея</p>
+            <h2 class="h2 h2--light" id="gallery-title" data-reveal>Загляните <em>внутрь</em></h2>
+          </div>
+          <p class="section__lead section__lead--light" data-reveal>Зал с расписным потолком, банкетный зал, летняя веранда и топчан. Нажмите на фото, чтобы открыть его крупнее.</p>
+        </header>
 
-        <div class="gallery__grid" data-gallery>
-          <a class="gallery__item arch" href="assets/img/gallery-lula.webp" data-lightbox>
-            <img src="assets/img/gallery-lula.webp" alt="Кебаб на углях" width="1100" height="849" loading="lazy">
-            <span class="gallery__cap">Кебабы</span>
-          </a>
-          <a class="gallery__item arch" href="assets/img/gallery-shashlik.webp" data-lightbox>
-            <img src="assets/img/gallery-shashlik.webp" alt="Шашлык на мангале" width="1100" height="825" loading="lazy">
-            <span class="gallery__cap">Шашлык</span>
-          </a>
-          <a class="gallery__item arch" href="assets/img/gallery-plov.webp" data-lightbox>
-            <img src="assets/img/gallery-plov.webp" alt="Плов" width="1100" height="733" loading="lazy">
-            <span class="gallery__cap">Плов</span>
-          </a>
-          <a class="gallery__item arch" href="assets/img/gallery-interior-1.webp" data-lightbox>
-            <img src="assets/img/gallery-interior-1.webp" alt="Интерьер кафе «Шахин»" width="1280" height="720" loading="lazy">
-            <span class="gallery__cap">Интерьер</span>
-          </a>
-          <a class="gallery__item arch" href="assets/img/gallery-samsa.webp" data-lightbox>
-            <img src="assets/img/gallery-samsa.webp" alt="Самса" width="1100" height="1100" loading="lazy">
-            <span class="gallery__cap">Самса</span>
-          </a>
-          <a class="gallery__item arch" href="assets/img/gallery-manti.webp" data-lightbox>
-            <img src="assets/img/gallery-manti.webp" alt="Манты" width="1100" height="825" loading="lazy">
-            <span class="gallery__cap">Манты</span>
-          </a>
-          <a class="gallery__item arch" href="assets/img/gallery-tea.webp" data-lightbox>
-            <img src="assets/img/gallery-tea.webp" alt="Ароматный чай" width="1100" height="1467" loading="lazy">
-            <span class="gallery__cap">Чай</span>
-          </a>
-          <a class="gallery__item arch" href="assets/img/gallery-kebab.webp" data-lightbox>
-            <img src="assets/img/gallery-kebab.webp" alt="Кебаб на шампуре" width="1100" height="825" loading="lazy">
-            <span class="gallery__cap">Кебаб</span>
-          </a>
-          <a class="gallery__item arch" href="assets/img/gallery-interior-2.webp" data-lightbox>
-            <img src="assets/img/gallery-interior-2.webp" alt="Зал кафе «Шахин»" width="728" height="645" loading="lazy">
-            <span class="gallery__cap">Зал</span>
-          </a>
-        </div>
+        <ul class="gallery__grid" data-gallery data-reveal>
+          <li class="gallery__cell gallery__cell--feature">
+            <button class="gallery__item arch" type="button" data-lightbox data-full="assets/img/gallery-facade-summer-1600.webp" data-caption="Фасад и веранда">
+              <img src="assets/img/gallery-facade-summer-800.webp" srcset="assets/img/gallery-facade-summer-800.webp 800w, assets/img/gallery-facade-summer-1600.webp 1600w" sizes="(max-width: 800px) 96vw, 48vw" width="1600" height="900" loading="lazy" decoding="async" alt="Фасад кафе «Шахин» с летней верандой">
+              <span class="gallery__cap" aria-hidden="true">Фасад и веранда</span>
+              <span class="gallery__zoom" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></span>
+            </button>
+          </li>
+          <li class="gallery__cell gallery__cell--wide">
+            <button class="gallery__item arch" type="button" data-lightbox data-full="assets/img/gallery-banquet-1200.webp" data-caption="Банкетный зал">
+              <img src="assets/img/gallery-banquet-640.webp" srcset="assets/img/gallery-banquet-640.webp 640w, assets/img/gallery-banquet-1200.webp 1200w" sizes="(max-width: 800px) 96vw, 48vw" width="1200" height="675" loading="lazy" decoding="async" alt="Банкетный зал кафе «Шахин» с накрытыми столами и мягкими диванами">
+              <span class="gallery__cap" aria-hidden="true">Банкетный зал</span>
+              <span class="gallery__zoom" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></span>
+            </button>
+          </li>
+          <li class="gallery__cell">
+            <button class="gallery__item arch" type="button" data-lightbox data-full="assets/img/gallery-tapchan-1200.webp" data-caption="Топчан">
+              <img src="assets/img/gallery-tapchan-640.webp" srcset="assets/img/gallery-tapchan-640.webp 640w, assets/img/gallery-tapchan-1200.webp 1200w" sizes="(max-width: 800px) 48vw, 24vw" width="1200" height="675" loading="lazy" decoding="async" alt="Топчан с низким столом в кафе «Шахин»">
+              <span class="gallery__cap" aria-hidden="true">Топчан</span>
+              <span class="gallery__zoom" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></span>
+            </button>
+          </li>
+          <li class="gallery__cell">
+            <button class="gallery__item arch" type="button" data-lightbox data-full="assets/img/about-hall-760.webp" data-caption="Главный зал">
+              <img src="assets/img/about-hall-520.webp" srcset="assets/img/about-hall-520.webp 520w, assets/img/about-hall-760.webp 760w" sizes="(max-width: 800px) 48vw, 24vw" width="760" height="950" loading="lazy" decoding="async" alt="Главный зал кафе «Шахин» с расписным потолком и большими окнами">
+              <span class="gallery__cap" aria-hidden="true">Главный зал</span>
+              <span class="gallery__zoom" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></span>
+            </button>
+          </li>
+          <li class="gallery__cell gallery__cell--wide">
+            <button class="gallery__item arch" type="button" data-lightbox data-full="assets/img/gallery-table-grill-1200.webp" data-caption="Подача к столу">
+              <img src="assets/img/gallery-table-grill-640.webp" srcset="assets/img/gallery-table-grill-640.webp 640w, assets/img/gallery-table-grill-1200.webp 1200w" sizes="(max-width: 800px) 96vw, 48vw" width="1200" height="960" loading="lazy" decoding="async" alt="Шашлык на шампуре, салат из помидоров, соусы и картофель фри на столе">
+              <span class="gallery__cap" aria-hidden="true">Подача к столу</span>
+              <span class="gallery__zoom" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></span>
+            </button>
+          </li>
+          <li class="gallery__cell">
+            <button class="gallery__item arch" type="button" data-lightbox data-full="assets/img/gallery-veranda-1200.webp" data-caption="Летняя веранда">
+              <img src="assets/img/gallery-veranda-640.webp" srcset="assets/img/gallery-veranda-640.webp 640w, assets/img/gallery-veranda-1200.webp 1200w" sizes="(max-width: 800px) 48vw, 24vw" width="1200" height="675" loading="lazy" decoding="async" alt="Летняя веранда кафе «Шахин» с мягкими диванами и столиками под навесом">
+              <span class="gallery__cap" aria-hidden="true">Летняя веранда</span>
+              <span class="gallery__zoom" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></span>
+            </button>
+          </li>
+          <li class="gallery__cell">
+            <button class="gallery__item arch" type="button" data-lightbox data-full="assets/img/gallery-birdcage-1200.webp" data-caption="Детали интерьера">
+              <img src="assets/img/gallery-birdcage-640.webp" srcset="assets/img/gallery-birdcage-640.webp 640w, assets/img/gallery-birdcage-1200.webp 1200w" sizes="(max-width: 800px) 48vw, 24vw" width="1200" height="675" loading="lazy" decoding="async" alt="Декоративная клетка под расписным потолком в зале кафе «Шахин»">
+              <span class="gallery__cap" aria-hidden="true">Детали интерьера</span>
+              <span class="gallery__zoom" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></span>
+            </button>
+          </li>
+          <li class="gallery__cell">
+            <button class="gallery__item arch" type="button" data-lightbox data-full="assets/img/gallery-fried-fish-720.webp" data-caption="Рыба к столу">
+              <img src="assets/img/gallery-fried-fish-720.webp" width="720" height="960" loading="lazy" decoding="async" alt="Жареная рыба на тарелке — фото из кафе «Шахин»">
+              <span class="gallery__cap" aria-hidden="true">Рыба к столу</span>
+              <span class="gallery__zoom" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></span>
+            </button>
+          </li>
+          <li class="gallery__cell">
+            <button class="gallery__item arch" type="button" data-lightbox data-full="assets/img/gallery-entrance-960.webp" data-caption="Вход">
+              <img src="assets/img/gallery-entrance-560.webp" srcset="assets/img/gallery-entrance-560.webp 560w, assets/img/gallery-entrance-960.webp 960w" sizes="(max-width: 800px) 48vw, 24vw" width="960" height="720" loading="lazy" decoding="async" alt="Вход в кафе «Шахин» с вывеской">
+              <span class="gallery__cap" aria-hidden="true">Вход</span>
+              <span class="gallery__zoom" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></span>
+            </button>
+          </li>
+          <li class="gallery__cell gallery__cell--wide">
+            <button class="gallery__item arch" type="button" data-lightbox data-full="assets/img/gallery-facade-winter-960.webp" data-caption="Зимний фасад">
+              <img src="assets/img/gallery-facade-winter-560.webp" srcset="assets/img/gallery-facade-winter-560.webp 560w, assets/img/gallery-facade-winter-960.webp 960w" sizes="(max-width: 800px) 96vw, 48vw" width="960" height="720" loading="lazy" decoding="async" alt="Фасад кафе «Шахин» зимой">
+              <span class="gallery__cap" aria-hidden="true">Зимний фасад</span>
+              <span class="gallery__zoom" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></span>
+            </button>
+          </li>
+        </ul>
+
+        <p class="gallery__credit" data-reveal>Фотографии — из открытой карточки кафе «Шахин» на Яндекс Картах.</p>
       </div>
     </section>
 
     <!-- О КАФЕ -->
-    <section class="section about" id="about">
+    <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container">
         <div class="about__grid">
           <div class="about__media" data-reveal>
             <figure class="about__photo arch">
-              <img src="assets/img/about-interior.webp" alt="Интерьер кафе «Шахин»" width="1200" height="675" loading="lazy">
+              <img src="assets/img/about-hall-520.webp"
+                   srcset="assets/img/about-hall-520.webp 520w, assets/img/about-hall-760.webp 760w"
+                   sizes="(max-width: 1024px) 88vw, 40vw"
+                   width="760" height="950" loading="lazy" decoding="async"
+                   alt="Главный зал кафе «Шахин»: расписной потолок, панорамные окна и сервированные столы">
             </figure>
             <div class="about__badge">
-              <svg class="icon"><use href="#i-star8"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star8"/></svg>
               <span>Шымкент<br>Абайский район</span>
             </div>
           </div>
 
           <div class="about__body">
             <p class="eyebrow" data-reveal><span>03</span> О кафе</p>
-            <h2 class="h2" data-reveal>Кафе <em>«Шахин»</em></h2>
-            <p class="about__lead" data-reveal>Уютное кафе в Шымкенте, где восточная кухня встречается с домашним гостеприимством. Готовим на углях: щедрые кебабы, шашлыки и свежая выпечка.</p>
-            <p class="about__text" data-reveal>Работаем каждый день с 10:00 до 23:00 — заходите на обед, ужин или ароматный чай. Есть доставка и еда навынос.</p>
+            <h2 class="h2" id="about-title" data-reveal>Кафе <em>«Шахин»</em></h2>
+            <p class="about__lead" data-reveal>«Шахин» — кафе восточной, европейской и национальной кухни в Абайском районе Шымкента.</p>
+            <p class="about__text" data-reveal>Помимо основного зала с расписным потолком, гостей ждут банкетный зал, летняя веранда и топчан. Есть еда навынос и доставка — можно забрать заказ с собой или заказать домой.</p>
 
             <ul class="features" data-reveal>
-              <li><svg class="icon"><use href="#i-flame"/></svg><div><h3>Гриль на углях</h3><p>Шашлыки и кебабы с дымком, как дома.</p></div></li>
-              <li><svg class="icon"><use href="#i-bag"/></svg><div><h3>Доставка и навынос</h3><p>Привезём горячим — или соберите заказ с собой.</p></div></li>
-              <li><svg class="icon"><use href="#i-lamp"/></svg><div><h3>Уютная атмосфера</h3><p>Тихо, тепло и по-восточному гостеприимно.</p></div></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-hall"/></svg><div><h3>Банкетный зал</h3><p>Отдельный зал для торжеств и больших компаний.</p></div></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><div><h3>Летняя веранда</h3><p>Открытая площадка для тёплых вечеров.</p></div></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-tapchan"/></svg><div><h3>Топчан</h3><p>Уютные места с низким столом.</p></div></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-scooter"/></svg><div><h3>Доставка еды</h3><p>Привезём заказ домой или в офис.</p></div></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><div><h3>Еда навынос</h3><p>Соберите любимые блюда с собой.</p></div></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-utensils"/></svg><div><h3>Три кухни</h3><p>Восточная, европейская и национальная.</p></div></li>
             </ul>
 
-            <div class="quotes" data-reveal>
-              <blockquote>
-                <p>«Кухня очень вкусная, хорошая атмосфера»</p>
-                <cite>Отзыв гостя · Restaurant Guru</cite>
-              </blockquote>
-              <blockquote>
-                <p>«Самый хороший кафе в нашем районе — блюда шикарные, официанты очень хорошие»</p>
-                <cite>Отзыв гостя · Restaurant Guru</cite>
-              </blockquote>
+            <div class="ratings" data-reveal>
+              <a class="rating" href="https://2gis.kz/shymkent/firm/70000001054634658" target="_blank" rel="noopener">
+                <span class="rating__score">4.9</span>
+                <span class="rating__meta"><span class="rating__name"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg>2ГИС</span><span>20 отзывов</span></span>
+              </a>
+              <a class="rating" href="https://yandex.kz/maps/ru/org/shahin/123924590851/" target="_blank" rel="noopener">
+                <span class="rating__score">4.7</span>
+                <span class="rating__meta"><span class="rating__name"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg>Яндекс Карты</span><span>100 оценок</span></span>
+              </a>
             </div>
           </div>
         </div>
 
+        <div class="reviews" data-reveal>
+          <div class="reviews__head">
+            <h3 class="reviews__title">Отзывы гостей <span>2ГИС</span></h3>
+            <a class="link-more" href="https://2gis.kz/shymkent/firm/70000001054634658" target="_blank" rel="noopener">Все отзывы в 2ГИС <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+          <div class="reviews__grid">
+            <figure class="review">
+              <div class="review__stars" role="img" aria-label="Оценка 5 из 5"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg></div>
+              <blockquote><p>«Хорошее кафе, обслуживание на высшем, ооооочень вежливая официантка, шашлыки вкусные, куски огромные и музыка что надо! Советую всем посетить это кафе!»</p></blockquote>
+              <figcaption>Алтынай Боташова <span>июль 2026</span></figcaption>
+            </figure>
+            <figure class="review">
+              <div class="review__stars" role="img" aria-label="Оценка 5 из 5"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg></div>
+              <blockquote><p>«Мне всё понравилось: и обслуживание, и еда на высшем уровне»</p></blockquote>
+              <figcaption>Патма Умаралиева <span>ноябрь 2026</span></figcaption>
+            </figure>
+            <figure class="review">
+              <div class="review__stars" role="img" aria-label="Оценка 5 из 5"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg></div>
+              <blockquote><p lang="kk">«Тамактары оте кушты, жаилы жер баруга кенес беремын»</p></blockquote>
+              <figcaption>Aigerim Myrzakhmet <span>сентябрь 2026</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
         <dl class="facts" data-reveal>
-          <div class="facts__item">
-            <dt>Адрес</dt>
-            <dd>ул. Абдулла Махмудова, 43, Шымкент</dd>
-          </div>
-          <div class="facts__item">
-            <dt>Часы работы</dt>
-            <dd>Ежедневно · 10:00 — 23:00</dd>
-          </div>
-          <div class="facts__item">
-            <dt>Средний чек</dt>
-            <dd>≈ 5 000 — 7 000 ₸</dd>
-          </div>
-          <div class="facts__item">
-            <dt>Телефон</dt>
-            <dd><a href="tel:+77056966163">+7 705 696 61 63</a></dd>
-          </div>
+          <div class="facts__item"><dt>Адрес</dt><dd>Шымкент, ул. Абдулла Махмудова, 43</dd></div>
+          <div class="facts__item"><dt>Часы работы</dt><dd>Ежедневно · 10:00–23:00</dd></div>
+          <div class="facts__item"><dt>Телефоны</dt><dd><a href="tel:+77056966163">+7 705 696 61 63</a><br><a href="tel:+77079474042">+7 707 947 40 42</a></dd></div>
+          <div class="facts__item"><dt>Instagram</dt><dd><a href="https://www.instagram.com/shahin_cafe/" target="_blank" rel="noopener">@shahin_cafe</a></dd></div>
         </dl>
       </div>
     </section>
 
     <!-- БРОНИРОВАНИЕ -->
-    <section class="booking" id="booking">
+    <section class="booking" id="booking" aria-labelledby="booking-title">
+      <div class="booking__bg" aria-hidden="true"></div>
       <div class="container booking__inner">
-        <div class="booking__text" data-reveal>
-          <svg class="booking__star" aria-hidden="true"><use href="#i-star8"/></svg>
-          <h2 class="h2 h2--light">Забронируйте <em>столик</em></h2>
-          <p>Напишите нам в WhatsApp — ответим быстро и подберём удобное время. Или позвоните.</p>
-          <div class="booking__cta">
-            <a class="btn btn--gold" href="https://wa.me/77056966163?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B2%20%D0%BA%D0%B0%D1%84%D0%B5%20%C2%AB%D0%A8%D0%B0%D1%85%D0%B8%D0%BD%C2%BB." target="_blank" rel="noopener">
-              <svg class="icon icon--sm"><use href="#i-whatsapp"/></svg>
-              <span>Написать в WhatsApp</span>
-            </a>
-            <a class="btn btn--ghost" href="tel:+77056966163">
-              <svg class="icon icon--sm"><use href="#i-phone"/></svg>
-              <span>+7 705 696 61 63</span>
-            </a>
-          </div>
+        <div class="booking__intro" data-reveal>
+          <p class="eyebrow eyebrow--light"><span>04</span> Бронирование</p>
+          <h2 class="h2 h2--light" id="booking-title">Забронируйте <em>столик</em></h2>
+          <p class="booking__lead">Выберите дату, время и число гостей — мы соберём готовое сообщение для WhatsApp. Отправьте его, и мы свяжемся с вами, чтобы подтвердить бронь и ответить на вопросы.</p>
+          <p class="booking__note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Бронь считается подтверждённой, когда мы ответим вам в WhatsApp или по телефону. Если удобнее голосом — звоните: <a href="tel:+77056966163">+7 705 696 61 63</a>, <a href="tel:+77079474042">+7 707 947 40 42</a>.</span></p>
         </div>
+
+        <form class="booking__form" data-booking-form action="https://wa.me/77056966163" method="get" target="_blank" rel="noopener">
+          <h3 class="booking__form-title">Заявка на бронь</h3>
+          <div class="form__grid">
+            <div class="field">
+              <label for="bk-guests">Гостей</label>
+              <select id="bk-guests" name="guests" required>
+                <option value="1">1 гость</option>
+                <option value="2" selected>2 гостя</option>
+                <option value="3">3 гостя</option>
+                <option value="4">4 гостя</option>
+                <option value="5">5 гостей</option>
+                <option value="6">6 гостей</option>
+                <option value="7">7 гостей</option>
+                <option value="8">8 гостей</option>
+                <option value="9">9 гостей</option>
+                <option value="10">10 гостей</option>
+                <option value="more">Больше 10 — банкет</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bk-zone">Где посадить</label>
+              <select id="bk-zone" name="zone">
+                <option value="">Без пожеланий</option>
+                <option value="В основном зале">В основном зале</option>
+                <option value="На летней веранде">На летней веранде</option>
+                <option value="На топчане">На топчане</option>
+                <option value="В банкетном зале">В банкетном зале</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bk-date">Дата</label>
+              <input id="bk-date" name="date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="bk-time">Время</label>
+              <input id="bk-time" name="time" type="time" min="10:00" max="22:30" step="900" value="19:00" required>
+              <p class="field__hint">Кафе работает ежедневно с 10:00 до 23:00</p>
+            </div>
+            <div class="field">
+              <label for="bk-name">Имя <span>необязательно</span></label>
+              <input id="bk-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Как к вам обращаться">
+            </div>
+            <div class="field">
+              <label for="bk-phone">Телефон <span>необязательно</span></label>
+              <input id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="+7 700 000 00 00">
+            </div>
+            <div class="field field--full">
+              <label for="bk-comment">Комментарий <span>необязательно</span></label>
+              <textarea id="bk-comment" name="comment" rows="3" maxlength="300" placeholder="Повод, детский стул, особые пожелания"></textarea>
+            </div>
+          </div>
+          <div class="booking__submit">
+            <button class="btn btn--gold booking__btn" type="submit" data-booking-submit>
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span>Забронировать в WhatsApp</span>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </button>
+            <p class="booking__privacy">Откроется WhatsApp с готовым текстом — останется нажать «Отправить». Данные формы не сохраняются на сайте.</p>
+            <p class="booking__status" role="status" aria-live="polite" data-booking-status></p>
+          </div>
+        </form>
       </div>
     </section>
 
     <!-- КОНТАКТЫ -->
-    <section class="section contacts" id="contacts">
+    <section class="section contacts" id="contacts" aria-labelledby="contacts-title">
       <div class="container">
-        <div class="section__head section__head--row">
+        <header class="section__head section__head--split">
           <div>
-            <p class="eyebrow" data-reveal><span>04</span> Контакты</p>
-            <h2 class="h2" data-reveal>Как нас <em>найти</em></h2>
+            <p class="eyebrow" data-reveal><span>05</span> Контакты</p>
+            <h2 class="h2" id="contacts-title" data-reveal>Как нас <em>найти</em></h2>
           </div>
-        </div>
+          <p class="section__lead" data-reveal>Кафе «Шахин» находится в Абайском районе Шымкента, на ул. Абдулла Махмудова, 43. Постройте маршрут в удобном сервисе или позвоните — подскажем дорогу.</p>
+        </header>
 
         <div class="contacts__grid">
-          <article class="contact-card" data-reveal>
-            <svg class="icon"><use href="#i-pin"/></svg>
-            <h3>Адрес</h3>
-            <p>ул. Абдулла Махмудова, 43<br>Шымкент, Казахстан</p>
-            <a class="btn btn--dark btn--sm" href="https://www.google.com/maps/dir/?api=1&destination=%D1%83%D0%BB.%20%D0%90%D0%B1%D0%B4%D1%83%D0%BB%D0%BB%D0%B0%20%D0%9C%D0%B0%D1%85%D0%BC%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%2043%2C%20%D0%A8%D1%8B%D0%BC%D0%BA%D0%B5%D0%BD%D1%82%2C%20%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD" target="_blank" rel="noopener">
-              <span>Построить маршрут</span>
-              <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg>
-            </a>
-          </article>
+          <div class="contacts__info">
+            <article class="info-card" data-reveal>
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              <h3>Адрес</h3>
+              <p class="info-card__strong">Шымкент, ул. Абдулла Махмудова, 43<br>Абайский район</p>
+              <div class="info-card__links">
+                <a class="btn btn--dark btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=42.343035,69.519711" target="_blank" rel="noopener"><span>Маршрут в Google Maps</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a class="btn btn--line btn--sm" href="https://yandex.kz/maps/?rtext=~42.343035,69.519711&amp;rtt=auto" target="_blank" rel="noopener"><span>Маршрут в Яндекс Картах</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </article>
 
-          <article class="contact-card" data-reveal>
-            <svg class="icon"><use href="#i-clock"/></svg>
-            <h3>Часы работы</h3>
-            <p>Ежедневно<br><strong>10:00 — 23:00</strong></p>
-            <a class="btn btn--dark btn--sm" href="https://2gis.kz/shymkent/search/%D0%A8%D0%B0%D1%85%D0%B8%D0%BD" target="_blank" rel="noopener">
-              <span>Открыть в 2ГИС</span>
-              <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg>
-            </a>
-          </article>
+            <article class="info-card" data-reveal>
+              <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+              <h3>Часы работы</h3>
+              <p class="info-card__strong">Ежедневно · 10:00–23:00</p>
+              <p class="info-card__small">По данным карточек 2ГИС и Яндекс Карт. В праздничные дни время может меняться — уточняйте по телефону.</p>
+            </article>
 
-          <article class="contact-card" data-reveal>
-            <svg class="icon"><use href="#i-phone"/></svg>
-            <h3>Телефон и связь</h3>
-            <p><a class="contact-card__phone" href="tel:+77056966163">+7 705 696 61 63</a><br>Instagram: <a class="contact-card__link" href="https://instagram.com/shahin_cafe" target="_blank" rel="noopener">@shahin_cafe</a></p>
-            <a class="btn btn--dark btn--sm" href="https://wa.me/77056966163" target="_blank" rel="noopener">
-              <svg class="icon icon--sm"><use href="#i-whatsapp"/></svg>
-              <span>Написать в WhatsApp</span>
-            </a>
-          </article>
+            <article class="info-card" data-reveal>
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+              <h3>Телефоны и связь</h3>
+              <p class="info-card__phones">
+                <a href="tel:+77056966163">+7 705 696 61 63</a>
+                <a href="tel:+77079474042">+7 707 947 40 42</a>
+              </p>
+              <div class="info-card__links">
+                <a class="btn btn--dark btn--sm" href="https://wa.me/77056966163" target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Написать в WhatsApp</span></a>
+                <a class="btn btn--line btn--sm" href="https://www.instagram.com/shahin_cafe/" target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-instagram"/></svg><span>@shahin_cafe</span></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="contacts__map" data-reveal>
+            <div class="contacts__map-frame">
+              <iframe title="Кафе «Шахин» на карте OpenStreetMap" src="https://www.openstreetmap.org/export/embed.html?bbox=69.5135%2C42.3408%2C69.5259%2C42.3453&amp;layer=mapnik&amp;marker=42.343035%2C69.519711" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="contacts__map-bar">
+              <p><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg><span>42.343035, 69.519711 · Шымкент</span></p>
+              <div class="contacts__map-links">
+                <a href="https://2gis.kz/shymkent/firm/70000001054634658" target="_blank" rel="noopener">2ГИС</a>
+                <a href="https://yandex.kz/maps/ru/org/shahin/123924590851/" target="_blank" rel="noopener">Яндекс Карты</a>
+                <a href="https://www.openstreetmap.org/?mlat=42.343035&amp;mlon=69.519711#map=17/42.343035/69.519711" target="_blank" rel="noopener">OpenStreetMap</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- ФУТЕР -->
   <footer class="footer">
     <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
-          <a class="brand brand--footer" href="#top" aria-label="Кафе Шахин — наверх">
+          <a class="brand" href="#top" aria-label="Кафе «Шахин» — наверх">
             <svg class="brand__mark" aria-hidden="true"><use href="#i-star8"/></svg>
             <span class="brand__text">
               <span class="brand__name">ШАХИН</span>
               <span class="brand__sub">восточная кухня · Шымкент</span>
             </span>
           </a>
-          <p class="footer__desc">Кафе «Шахин» — восточная кухня, гриль на углях и домашнее гостеприимство в Шымкенте.</p>
+          <p class="footer__desc">Кафе восточной, европейской и национальной кухни: шашлыки и кебаб на углях, банкетный зал, летняя веранда и топчан.</p>
         </div>
 
         <nav class="footer__col" aria-label="Разделы сайта">
-          <h3>Навигация</h3>
+          <h3>Разделы</h3>
           <a href="#menu">Меню</a>
           <a href="#gallery">Галерея</a>
           <a href="#about">О кафе</a>
+          <a href="#booking">Бронирование</a>
           <a href="#contacts">Контакты</a>
         </nav>
 
         <div class="footer__col">
           <h3>Контакты</h3>
-          <p><svg class="icon icon--sm"><use href="#i-pin"/></svg>ул. Абдулла Махмудова, 43, Шымкент</p>
-          <p><svg class="icon icon--sm"><use href="#i-clock"/></svg>Ежедневно 10:00–23:00</p>
-          <a class="footer__phone" href="tel:+77056966163">+7 705 696 61 63</a>
+          <p><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg>Шымкент, ул. Абдулла Махмудова, 43</p>
+          <p><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>Ежедневно 10:00–23:00</p>
+          <a href="tel:+77056966163">+7 705 696 61 63</a>
+          <a href="tel:+77079474042">+7 707 947 40 42</a>
         </div>
 
         <div class="footer__col">
           <h3>Мы на связи</h3>
           <div class="footer__socials">
-            <a class="icon-btn icon-btn--light" href="https://wa.me/77056966163" target="_blank" rel="noopener" aria-label="WhatsApp">
-              <svg class="icon"><use href="#i-whatsapp"/></svg>
-            </a>
-            <a class="icon-btn icon-btn--light" href="https://instagram.com/shahin_cafe" target="_blank" rel="noopener" aria-label="Instagram">
-              <svg class="icon"><use href="#i-instagram"/></svg>
-            </a>
-            <a class="icon-btn icon-btn--light" href="tel:+77056966163" aria-label="Позвонить">
-              <svg class="icon"><use href="#i-phone"/></svg>
-            </a>
+            <a class="icon-btn" href="https://wa.me/77056966163" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+            <a class="icon-btn" href="https://www.instagram.com/shahin_cafe/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+            <a class="icon-btn" href="tel:+77056966163" aria-label="Позвонить"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
           </div>
+          <a class="footer__cta" href="#booking">Забронировать столик <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
         </div>
       </div>
 
       <div class="footer__bottom">
-        <p>© <span data-year>2026</span> Кафе «Шахин» · Шымкент</p>
-        <p class="footer__credits">Фото блюд — Wikimedia Commons (CC0 / CC BY / CC BY-SA). Интерьер — Restaurant Guru.</p>
-        <a class="footer__up" href="#top">
-          Наверх
-          <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg>
-        </a>
+        <p>© <span data-year>2026</span> Кафе «Шахин», Шымкент</p>
+        <p class="footer__credits">Фото — из открытой карточки кафе на Яндекс Картах, цены — по фотографии меню в зале. Актуальность уточняйте у кафе.</p>
+        <a class="footer__up" href="#top">Наверх <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
       </div>
     </div>
   </footer>
 
-  <!-- Lightbox -->
-  <div class="lightbox" data-lightbox-root role="dialog" aria-modal="true" aria-label="Просмотр фото" hidden>
-    <button class="lightbox__close" type="button" aria-label="Закрыть" data-lightbox-close>
-      <svg class="icon"><use href="#i-close"/></svg>
-    </button>
-    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Предыдущее фото" data-lightbox-prev>
-      <svg class="icon"><use href="#i-arrow-left"/></svg>
-    </button>
+  <!-- МОБИЛЬНАЯ ПАНЕЛЬ ДЕЙСТВИЙ -->
+  <nav class="mobile-bar" aria-label="Быстрые действия" data-mobile-bar>
+    <a class="mobile-bar__btn mobile-bar__btn--gold" href="https://wa.me/77056966163?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B2%20%D0%BA%D0%B0%D1%84%D0%B5%20%C2%AB%D0%A8%D0%B0%D1%85%D0%B8%D0%BD%C2%BB." target="_blank" rel="noopener">
+      <svg class="icon icon--sm" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Забронировать</span>
+    </a>
+    <a class="mobile-bar__btn" href="#menu"><span>Меню</span></a>
+    <a class="mobile-bar__icon" href="tel:+77056966163" aria-label="Позвонить в кафе"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
+  </nav>
+
+  <!-- ЛАЙТБОКС ГАЛЕРЕИ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографий кафе" data-lightbox-root hidden>
+    <button class="lightbox__close" type="button" aria-label="Закрыть просмотр" data-lightbox-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Предыдущее фото" data-lightbox-prev><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
     <figure class="lightbox__figure">
-      <img class="lightbox__img" src="" alt="" data-lightbox-img>
-      <figcaption class="lightbox__cap" data-lightbox-cap></figcaption>
+      <img class="lightbox__img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-lightbox-img>
+      <figcaption class="lightbox__bar">
+        <span class="lightbox__cap" data-lightbox-cap></span>
+        <span class="lightbox__count" data-lightbox-count></span>
+      </figcaption>
     </figure>
-    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Следующее фото" data-lightbox-next>
-      <svg class="icon"><use href="#i-arrow-right"/></svg>
-    </button>
+    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Следующее фото" data-lightbox-next><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="js/menu-data.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -1,276 +1,550 @@
-/* =========================================================
-   Кафе «Шахин» — Шымкент
-   Меню, галерея, навигация, анимации
-   ========================================================= */
+/* =========================================================================
+   Кафе «Шахин» · Шымкент
+   Меню, галерея, бронирование в WhatsApp, мобильная навигация, анимации
+   Данные меню — в js/menu-data.js (window.SHAHIN_MENU)
+   ========================================================================= */
 (function () {
   "use strict";
 
-  var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var doc = document;
+  var root = doc.documentElement;
+  root.classList.add("js");
 
-  /* ---------- Данные меню ----------
-     Поле price оставлено пустым (null): реальные цены добавляются здесь.
-     Как только укажете число — оно отобразится в формате «1 500 ₸».
-  */
-  var MENU = [
-    {
-      id: "grill",
-      label: "Гриль и шашлык",
-      img: "cat-grill",
-      alt: "Шашлык на мангале",
-      items: [
-        { name: "Шашлык из баранины", desc: "маринованное мясо на углях, лук и зелень", price: null },
-        { name: "Шашлык из курицы", desc: "нежное филе на мангале", price: null },
-        { name: "Люля-кебаб", desc: "рубленое мясо на шампуре со специями", price: null },
-        { name: "Кебаб-ассорти", desc: "несколько видов мяса на одной подаче", price: null }
-      ]
-    },
-    {
-      id: "hot",
-      label: "Горячие блюда",
-      img: "cat-hot",
-      alt: "Плов",
-      items: [
-        { name: "Плов", desc: "рис, баранина, морковь и специи", price: null },
-        { name: "Манты", desc: "на пару, с мясом, со сметаной", price: null },
-        { name: "Лагман", desc: "домашняя лапша с овощами и мясом", price: null },
-        { name: "Куырдак", desc: "жареное мясо с картофелем и луком", price: null }
-      ]
-    },
-    {
-      id: "appetizers",
-      label: "Закуски и выпечка",
-      img: "cat-appetizers",
-      alt: "Самса",
-      items: [
-        { name: "Самса", desc: "слоёное тесто, начинка из мяса", price: null },
-        { name: "Салат «Ачичук»", desc: "помидоры, лук и зелень", price: null },
-        { name: "Лепёшка тандырная", desc: "свежая, из тандыра", price: null },
-        { name: "Сырная тарелка", desc: "сыры и орехи к чаю", price: null }
-      ]
-    },
-    {
-      id: "drinks",
-      label: "Напитки и чай",
-      img: "cat-drinks",
-      alt: "Ароматный чай",
-      items: [
-        { name: "Чай чёрный", desc: "в чайнике, к любому блюду", price: null },
-        { name: "Чай зелёный", desc: "освежающий", price: null },
-        { name: "Айран", desc: "натуральный кисломолочный", price: null },
-        { name: "Кофе по-восточному", desc: "крепкий, с кардамоном", price: null }
-      ]
-    }
-  ];
+  var prefersReduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var PHONE_PRIMARY = "+77056966163";
 
-  var nf = new Intl.NumberFormat("ru-RU");
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
-  /* ---------- Хедер + прогресс ---------- */
-  var header = document.querySelector("[data-header]");
-  var progressBar = document.querySelector("[data-progress]");
-  var lastScroll = -1;
+  function plural(n, one, few, many) {
+    var n10 = Math.abs(n) % 10;
+    var n100 = Math.abs(n) % 100;
+    if (n10 === 1 && n100 !== 11) return one;
+    if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return few;
+    return many;
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /* -----------------------------------------------------------------------
+     Хедер и индикатор прокрутки
+     ----------------------------------------------------------------------- */
+  var header = doc.querySelector("[data-header]");
+  var progressBar = doc.querySelector("[data-progress]");
+  var scrollQueued = false;
 
   function onScroll() {
-    var y = window.scrollY || window.pageYOffset;
-    if (y !== lastScroll) {
-      lastScroll = y;
-      if (header) header.classList.toggle("is-scrolled", y > 24);
-      if (progressBar) {
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        var ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-        progressBar.style.width = (ratio * 100).toFixed(2) + "%";
-      }
+    scrollQueued = false;
+    var y = window.pageYOffset || doc.documentElement.scrollTop || 0;
+    if (header) header.classList.toggle("is-scrolled", y > 24);
+    if (progressBar) {
+      var max = doc.documentElement.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      progressBar.style.width = (ratio * 100).toFixed(2) + "%";
     }
   }
-  window.addEventListener("scroll", function () {
+  function queueScroll() {
+    if (scrollQueued) return;
+    scrollQueued = true;
     window.requestAnimationFrame(onScroll);
-  }, { passive: true });
+  }
+  window.addEventListener("scroll", queueScroll, { passive: true });
+  window.addEventListener("resize", queueScroll, { passive: true });
   onScroll();
 
-  /* ---------- Мобильное меню ---------- */
-  var burger = document.querySelector("[data-burger]");
-  var mobileNav = document.querySelector("[data-mobile-nav]");
+  /* -----------------------------------------------------------------------
+     Мобильное меню
+     ----------------------------------------------------------------------- */
+  var burger = doc.querySelector("[data-burger]");
+  var mobileNav = doc.querySelector("[data-mobile-nav]");
+  var mobileOpen = false;
+  var mobileLastFocus = null;
 
-  function closeMobileNav() {
-    if (!mobileNav || !burger) return;
-    mobileNav.classList.remove("is-open");
-    mobileNav.setAttribute("aria-hidden", "true");
-    burger.classList.remove("is-open");
-    burger.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("menu-open");
+  function mobileFocusables() {
+    if (!mobileNav) return [];
+    return Array.prototype.slice.call(
+      mobileNav.querySelectorAll('a[href], button:not([disabled])')
+    ).filter(function (el) { return el.offsetParent !== null; });
+  }
+
+  function setMobileNav(open, returnFocus) {
+    if (!burger || !mobileNav) return;
+    mobileOpen = open;
+    mobileNav.classList.toggle("is-open", open);
+    mobileNav.setAttribute("aria-hidden", String(!open));
+    try { mobileNav.inert = !open; } catch (err) { /* старые браузеры */ }
+    burger.classList.toggle("is-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+    doc.body.classList.toggle("menu-open", open);
+
+    if (open) {
+      mobileLastFocus = burger;
+      window.requestAnimationFrame(function () {
+        var items = mobileNav.querySelectorAll("[data-mobile-link]");
+        var first = items.length ? items[0] : mobileFocusables()[0];
+        if (first) first.focus({ preventScroll: true });
+      });
+    } else if (returnFocus && mobileLastFocus && typeof mobileLastFocus.focus === "function") {
+      mobileLastFocus.focus({ preventScroll: true });
+    }
   }
 
   if (burger && mobileNav) {
     burger.addEventListener("click", function () {
-      var isOpen = mobileNav.classList.toggle("is-open");
-      mobileNav.setAttribute("aria-hidden", String(!isOpen));
-      burger.classList.toggle("is-open", isOpen);
-      burger.setAttribute("aria-expanded", String(isOpen));
-      document.body.classList.toggle("menu-open", isOpen);
+      setMobileNav(!mobileOpen, true);
     });
-    mobileNav.querySelectorAll("[data-mobile-link]").forEach(function (link) {
-      link.addEventListener("click", closeMobileNav);
+    Array.prototype.forEach.call(mobileNav.querySelectorAll("[data-mobile-link]"), function (link) {
+      link.addEventListener("click", function () { setMobileNav(false, false); });
     });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeMobileNav();
+    doc.addEventListener("keydown", function (e) {
+      if (!mobileOpen) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setMobileNav(false, true);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      // Фокус остаётся в меню и на кнопке-бургере
+      var list = [burger].concat(mobileFocusables());
+      var first = list[0];
+      var last = list[list.length - 1];
+      var active = doc.activeElement;
+      if (e.shiftKey && (active === first || list.indexOf(active) === -1)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
     });
+    window.addEventListener("resize", function () {
+      if (mobileOpen && window.innerWidth > 1080) setMobileNav(false, false);
+    }, { passive: true });
   }
 
-  /* ---------- Меню ---------- */
-  var tabsWrap = document.querySelector("[data-tabs]");
-  var listWrap = document.querySelector("[data-menu-list]");
-  var menuImg = document.querySelector("[data-menu-img]");
-  var currentCat = MENU[0].id;
+  /* -----------------------------------------------------------------------
+     Меню: вкладки и список блюд
+     ----------------------------------------------------------------------- */
+  var MENU = window.SHAHIN_MENU || { categories: [] };
+  var categories = Array.isArray(MENU.categories) ? MENU.categories : [];
+  var numberFormat = new Intl.NumberFormat("ru-RU");
 
-  function renderTabs() {
-    if (!tabsWrap) return;
-    tabsWrap.innerHTML = "";
-    MENU.forEach(function (cat) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "tab" + (cat.id === currentCat ? " is-active" : "");
-      btn.textContent = cat.label;
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", String(cat.id === currentCat));
-      btn.dataset.cat = cat.id;
-      btn.addEventListener("click", function () {
-        if (cat.id === currentCat) return;
-        currentCat = cat.id;
-        tabsWrap.querySelectorAll(".tab").forEach(function (t) {
-          var active = t === btn;
-          t.classList.toggle("is-active", active);
-          t.setAttribute("aria-selected", String(active));
-        });
-        renderCategory(true);
-      });
-      tabsWrap.appendChild(btn);
-    });
+  var tabsWrap = doc.querySelector("[data-tabs]");
+  var listWrap = doc.querySelector("[data-menu-list]");
+  var titleEl = doc.querySelector("[data-menu-title]");
+  var countEl = doc.querySelector("[data-menu-count]");
+  var catNoteEl = doc.querySelector("[data-menu-catnote]");
+  var noticeEl = doc.querySelector("[data-menu-notice]");
+  var noticeTextEl = doc.querySelector("[data-menu-notice-text]");
+  var currentCat = categories.length ? categories[0].id : null;
+
+  if (noticeEl && noticeTextEl) {
+    if (MENU.notice) {
+      noticeTextEl.textContent = MENU.notice;
+      noticeEl.hidden = false;
+    } else {
+      noticeEl.hidden = true;
+    }
   }
 
-  function itemMarkup(item) {
-    var price = item.price != null
-      ? '<span class="menu-item__price">' + nf.format(item.price) + " ₸</span>"
-      : '<span class="menu-item__price">—</span>';
+  function money(value) {
+    return numberFormat.format(value) + " ₸";
+  }
+
+  function priceMarkup(item) {
+    if (item.priceFrom != null && item.priceTo != null) {
+      return "от " + money(item.priceFrom).replace(" ₸", "") + " до " + money(item.priceTo);
+    }
+    if (item.priceFrom != null) return "от " + money(item.priceFrom);
+    if (item.price != null) return money(item.price);
+    if (item.priceTo != null) return "до " + money(item.priceTo);
+    return "цену уточняйте";
+  }
+
+  function itemMarkup(item, index) {
+    var tags = "";
+    if (item.variant) tags += '<span class="menu-item__tag">' + escapeHtml(item.variant) + "</span>";
+    if (item.unit) tags += '<span class="menu-item__tag">' + escapeHtml(item.unit) + "</span>";
     return (
-      '<li class="menu-item">' +
-        '<div class="menu-item__text">' +
-          '<h3 class="menu-item__name">' + item.name + "</h3>" +
-          '<p class="menu-item__desc">' + item.desc + "</p>" +
-        "</div>" +
+      '<li class="menu-item" style="--i:' + Math.min(index, 16) + '">' +
+        '<h4 class="menu-item__name">' + escapeHtml(item.name) + (tags ? " " + tags : "") + "</h4>" +
         '<span class="menu-item__dots" aria-hidden="true"></span>' +
-        price +
+        '<span class="menu-item__price">' + escapeHtml(priceMarkup(item)) + "</span>" +
       "</li>"
     );
   }
 
-  function renderCategory(animate) {
-    var cat = MENU.filter(function (c) { return c.id === currentCat; })[0] || MENU[0];
-    if (listWrap) listWrap.innerHTML = cat.items.map(itemMarkup).join("");
+  function centerTab(tab) {
+    if (!tabsWrap || !tab) return;
+    if (tabsWrap.scrollWidth <= tabsWrap.clientWidth + 1) return;
+    var left = tab.offsetLeft - (tabsWrap.clientWidth - tab.offsetWidth) / 2;
+    if (typeof tabsWrap.scrollTo === "function") {
+      tabsWrap.scrollTo({ left: Math.max(0, left), behavior: prefersReduced ? "auto" : "smooth" });
+    } else {
+      tabsWrap.scrollLeft = Math.max(0, left);
+    }
+  }
 
-    if (menuImg) {
-      var nextSrc = "assets/img/" + cat.img + ".webp";
-      if (menuImg.getAttribute("src") !== nextSrc) {
-        if (animate && !prefersReduced) {
-          menuImg.classList.add("is-fading");
-          window.setTimeout(function () {
-            menuImg.src = nextSrc;
-            menuImg.alt = cat.alt;
-            menuImg.classList.remove("is-fading");
-          }, 200);
-        } else {
-          menuImg.src = nextSrc;
-          menuImg.alt = cat.alt;
-        }
+  function getCategory(id) {
+    for (var i = 0; i < categories.length; i++) {
+      if (categories[i].id === id) return categories[i];
+    }
+    return categories[0] || null;
+  }
+
+  function selectCategory(id, focusTab) {
+    var cat = getCategory(id);
+    if (!cat) return;
+    currentCat = cat.id;
+
+    var tabs = tabsWrap ? tabsWrap.querySelectorAll('[role="tab"]') : [];
+    Array.prototype.forEach.call(tabs, function (tab) {
+      var active = tab.getAttribute("data-cat") === cat.id;
+      tab.setAttribute("aria-selected", String(active));
+      tab.setAttribute("tabindex", active ? "0" : "-1");
+      tab.classList.toggle("is-active", active);
+      if (active && focusTab) {
+        tab.focus({ preventScroll: true });
+        centerTab(tab);
+      }
+    });
+
+    if (titleEl) titleEl.textContent = cat.label;
+    var items = Array.isArray(cat.items) ? cat.items : [];
+    if (countEl) {
+      countEl.textContent = items.length + " " + plural(items.length, "позиция", "позиции", "позиций");
+    }
+    if (catNoteEl) {
+      if (cat.note) {
+        catNoteEl.textContent = cat.note;
+        catNoteEl.hidden = false;
       } else {
-        menuImg.alt = cat.alt;
+        catNoteEl.textContent = "";
+        catNoteEl.hidden = true;
+      }
+    }
+    if (listWrap) {
+      listWrap.innerHTML = items.map(itemMarkup).join("");
+      listWrap.setAttribute("aria-labelledby", "menu-tab-" + cat.id);
+      listWrap.scrollTop = 0;
+    }
+  }
+
+  function buildTabs() {
+    if (!tabsWrap) return;
+    tabsWrap.innerHTML = "";
+    categories.forEach(function (cat) {
+      var btn = doc.createElement("button");
+      btn.type = "button";
+      btn.className = "tab";
+      btn.id = "menu-tab-" + cat.id;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", "false");
+      btn.setAttribute("aria-controls", "menu-panel");
+      btn.setAttribute("tabindex", "-1");
+      btn.setAttribute("data-cat", cat.id);
+      btn.textContent = cat.label;
+      btn.addEventListener("click", function () {
+        if (currentCat !== cat.id) selectCategory(cat.id, false);
+        centerTab(btn);
+      });
+      tabsWrap.appendChild(btn);
+    });
+
+    tabsWrap.addEventListener("keydown", function (e) {
+      var tabs = Array.prototype.slice.call(tabsWrap.querySelectorAll('[role="tab"]'));
+      var idx = tabs.indexOf(doc.activeElement);
+      if (idx === -1) return;
+      var next = null;
+      if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+      else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      else if (e.key === "Home") next = tabs[0];
+      else if (e.key === "End") next = tabs[tabs.length - 1];
+      if (!next) return;
+      e.preventDefault();
+      selectCategory(next.getAttribute("data-cat"), true);
+    });
+  }
+
+  if (categories.length) {
+    buildTabs();
+    selectCategory(currentCat, false);
+  }
+
+  /* -----------------------------------------------------------------------
+     Появление блоков при прокрутке
+     ----------------------------------------------------------------------- */
+  var revealEls = Array.prototype.slice.call(doc.querySelectorAll("[data-reveal]"));
+
+  function revealAll() {
+    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+  }
+
+  if (prefersReduced || !("IntersectionObserver" in window)) {
+    revealAll();
+  } else {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.06, rootMargin: "0px 0px -5% 0px" });
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+
+    // Страховка: если что-то пошло не так — показать всё скрытое в зоне видимости
+    window.setTimeout(function () {
+      revealEls.forEach(function (el) {
+        if (el.classList.contains("is-visible")) return;
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) {
+          el.classList.add("is-visible");
+          revealObserver.unobserve(el);
+        }
+      });
+    }, 2600);
+  }
+
+  /* -----------------------------------------------------------------------
+     Галерея и лайтбокс
+     ----------------------------------------------------------------------- */
+  var galleryItems = Array.prototype.slice.call(doc.querySelectorAll("[data-lightbox]"));
+  var lb = doc.querySelector("[data-lightbox-root]");
+  var lbImg = doc.querySelector("[data-lightbox-img]");
+  var lbCap = doc.querySelector("[data-lightbox-cap]");
+  var lbCount = doc.querySelector("[data-lightbox-count]");
+  var lbClose = doc.querySelector("[data-lightbox-close]");
+  var lbPrev = doc.querySelector("[data-lightbox-prev]");
+  var lbNext = doc.querySelector("[data-lightbox-next]");
+  var lbIndex = 0;
+  var lbOpen = false;
+  var lbLastFocus = null;
+  var lbCloseTimer = 0;
+  var touchStartX = 0;
+  var touchStartY = 0;
+
+  function slideData(i) {
+    var btn = galleryItems[i];
+    var thumb = btn.querySelector("img");
+    return {
+      src: btn.getAttribute("data-full") || (thumb ? thumb.currentSrc || thumb.src : ""),
+      alt: thumb ? thumb.alt : "",
+      cap: btn.getAttribute("data-caption") || ""
+    };
+  }
+
+  function preloadSlide(i) {
+    if (!galleryItems.length) return;
+    var data = slideData((i + galleryItems.length) % galleryItems.length);
+    if (!data.src) return;
+    var im = new Image();
+    im.src = data.src;
+  }
+
+  function showSlide(i) {
+    if (!galleryItems.length || !lbImg) return;
+    lbIndex = (i + galleryItems.length) % galleryItems.length;
+    var data = slideData(lbIndex);
+    lbImg.classList.add("is-loading");
+    lbImg.src = data.src;
+    lbImg.alt = data.alt;
+    if (lbCap) lbCap.textContent = data.cap;
+    if (lbCount) lbCount.textContent = pad2(lbIndex + 1) + " / " + pad2(galleryItems.length);
+    preloadSlide(lbIndex + 1);
+    preloadSlide(lbIndex - 1);
+  }
+
+  function lightboxKeydown(e) {
+    if (!lbOpen) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeLightbox();
+      return;
+    }
+    if (e.key === "ArrowRight") { e.preventDefault(); showSlide(lbIndex + 1); return; }
+    if (e.key === "ArrowLeft") { e.preventDefault(); showSlide(lbIndex - 1); return; }
+    if (e.key === "Tab") {
+      var list = [lbClose, lbPrev, lbNext].filter(Boolean);
+      if (!list.length) return;
+      var first = list[0];
+      var last = list[list.length - 1];
+      var active = doc.activeElement;
+      if (e.shiftKey && (active === first || list.indexOf(active) === -1)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
       }
     }
   }
 
-  renderTabs();
-  renderCategory(false);
-
-  /* ---------- Появление секций ---------- */
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
-  if ("IntersectionObserver" in window && !prefersReduced) {
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var el = entry.target;
-        el.classList.add("is-visible");
-        revealObserver.unobserve(el);
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    revealEls.forEach(function (el) { revealObserver.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
-  }
-
-  /* ---------- Лайтбокс ---------- */
-  var galleryLinks = Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]"));
-  var lb = document.querySelector("[data-lightbox-root]");
-  var lbImg = document.querySelector("[data-lightbox-img]");
-  var lbCap = document.querySelector("[data-lightbox-cap]");
-  var lbClose = document.querySelector("[data-lightbox-close]");
-  var lbPrev = document.querySelector("[data-lightbox-prev]");
-  var lbNext = document.querySelector("[data-lightbox-next]");
-  var lbIndex = 0;
-  var lastFocus = null;
-
-  function showSlide(i) {
-    if (!galleryLinks.length) return;
-    lbIndex = (i + galleryLinks.length) % galleryLinks.length;
-    var link = galleryLinks[lbIndex];
-    var img = link.querySelector("img");
-    var cap = link.querySelector(".gallery__cap");
-    if (lbImg) {
-      lbImg.src = link.getAttribute("href");
-      lbImg.alt = img ? img.alt : "";
-    }
-    if (lbCap) lbCap.textContent = cap ? cap.textContent : "";
-  }
-
   function openLightbox(i) {
-    if (!lb) return;
-    lastFocus = document.activeElement;
+    if (!lb || !lbImg) return;
+    if (lbCloseTimer) { window.clearTimeout(lbCloseTimer); lbCloseTimer = 0; }
+    lbLastFocus = doc.activeElement;
+    lbOpen = true;
     showSlide(i);
     lb.hidden = false;
-    window.requestAnimationFrame(function () { lb.classList.add("is-open"); });
-    document.body.style.overflow = "hidden";
+    // принудительный reflow, чтобы сработал transition
+    void lb.offsetWidth;
+    lb.classList.add("is-open");
+    doc.body.classList.add("lb-open");
+    doc.body.style.overflow = "hidden";
+    doc.addEventListener("keydown", lightboxKeydown);
     if (lbClose) lbClose.focus({ preventScroll: true });
   }
 
   function closeLightbox() {
-    if (!lb) return;
+    if (!lb || !lbOpen) return;
+    lbOpen = false;
     lb.classList.remove("is-open");
-    document.body.style.overflow = "";
-    window.setTimeout(function () {
+    doc.body.classList.remove("lb-open");
+    doc.body.style.overflow = "";
+    doc.removeEventListener("keydown", lightboxKeydown);
+    var finish = function () {
+      if (lbOpen) return;
       lb.hidden = true;
-      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-    }, 320);
+      if (lbLastFocus && typeof lbLastFocus.focus === "function") {
+        lbLastFocus.focus({ preventScroll: true });
+      }
+    };
+    if (prefersReduced) {
+      finish();
+    } else {
+      lbCloseTimer = window.setTimeout(function () {
+        lbCloseTimer = 0;
+        finish();
+      }, 330);
+    }
   }
 
-  galleryLinks.forEach(function (link, i) {
-    link.addEventListener("click", function (e) {
-      e.preventDefault();
-      openLightbox(i);
+  if (lb && lbImg && galleryItems.length) {
+    galleryItems.forEach(function (btn, i) {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        openLightbox(i);
+      });
     });
-  });
-  if (lbClose) lbClose.addEventListener("click", closeLightbox);
-  if (lbPrev) lbPrev.addEventListener("click", function () { showSlide(lbIndex - 1); });
-  if (lbNext) lbNext.addEventListener("click", function () { showSlide(lbIndex + 1); });
-  if (lb) {
+    if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    if (lbPrev) lbPrev.addEventListener("click", function () { showSlide(lbIndex - 1); });
+    if (lbNext) lbNext.addEventListener("click", function () { showSlide(lbIndex + 1); });
     lb.addEventListener("click", function (e) {
       if (e.target === lb) closeLightbox();
     });
-  }
-  document.addEventListener("keydown", function (e) {
-    if (!lb || lb.hidden) return;
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowRight") showSlide(lbIndex + 1);
-    if (e.key === "ArrowLeft") showSlide(lbIndex - 1);
-  });
+    lbImg.addEventListener("load", function () { lbImg.classList.remove("is-loading"); });
+    lbImg.addEventListener("error", function () { lbImg.classList.remove("is-loading"); });
 
-  /* ---------- Год ---------- */
-  var yearEl = document.querySelector("[data-year]");
+    // Свайпы на сенсорных экранах
+    lb.addEventListener("touchstart", function (e) {
+      if (!lbOpen || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (!lbOpen || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      var dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+      showSlide(dx < 0 ? lbIndex + 1 : lbIndex - 1);
+    }, { passive: true });
+  }
+
+  /* -----------------------------------------------------------------------
+     Бронирование: форма → WhatsApp
+     ----------------------------------------------------------------------- */
+  var bookingForm = doc.querySelector("[data-booking-form]");
+  var bookingStatus = doc.querySelector("[data-booking-status]");
+  var bookingDate = bookingForm ? bookingForm.querySelector("#bk-date") : null;
+
+  function isoToday() {
+    var now = new Date();
+    return now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
+  }
+
+  function formatDateRu(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return "";
+    var date = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (isNaN(date.getTime())) return "";
+    try {
+      return date.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }).replace(/\s*г\.$/, "");
+    } catch (err) {
+      return String(m[3]) + "." + m[2] + "." + m[1];
+    }
+  }
+
+  function buildBookingMessage() {
+    var data = new FormData(bookingForm);
+    var get = function (key) { return String(data.get(key) || "").trim(); };
+    var guestsRaw = get("guests");
+    var guestsText;
+    if (guestsRaw === "more") {
+      guestsText = "больше 10 (банкет)";
+    } else {
+      var n = parseInt(guestsRaw, 10);
+      guestsText = isNaN(n) ? guestsRaw : n + " " + plural(n, "гость", "гостя", "гостей");
+    }
+
+    var lines = ["Здравствуйте! Хочу забронировать столик в кафе «Шахин»."];
+    var dateText = formatDateRu(get("date"));
+    if (dateText) lines.push("Дата: " + dateText);
+    if (get("time")) lines.push("Время: " + get("time"));
+    if (guestsText) lines.push("Гостей: " + guestsText);
+    if (get("zone")) lines.push("Где посадить: " + get("zone"));
+    if (get("name")) lines.push("Имя: " + get("name"));
+    if (get("phone")) lines.push("Телефон: " + get("phone"));
+    if (get("comment")) lines.push("Комментарий: " + get("comment"));
+    return lines.join("\n");
+  }
+
+  if (bookingForm) {
+    if (bookingDate) bookingDate.min = isoToday();
+    bookingForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (typeof bookingForm.reportValidity === "function" && !bookingForm.reportValidity()) return;
+
+      var url = "https://wa.me/" + PHONE_PRIMARY.replace(/[^\d]/g, "") + "?text=" + encodeURIComponent(buildBookingMessage());
+
+      var opened = null;
+      try { opened = window.open(url, "_blank"); } catch (err) { opened = null; }
+      if (opened) {
+        // Разрываем связь со страницей-источником вручную (аналог rel="noopener")
+        try { opened.opener = null; } catch (err2) { /* игнорируем */ }
+      }
+
+      if (bookingStatus) {
+        bookingStatus.textContent = "";
+        bookingStatus.appendChild(doc.createTextNode("Открываем WhatsApp с готовым сообщением… Если чат не открылся, "));
+        var waLink = doc.createElement("a");
+        waLink.href = url;
+        waLink.target = "_blank";
+        waLink.rel = "noopener";
+        waLink.textContent = "откройте его здесь";
+        bookingStatus.appendChild(waLink);
+        bookingStatus.appendChild(doc.createTextNode(" или позвоните: "));
+        var telLink = doc.createElement("a");
+        telLink.href = "tel:" + PHONE_PRIMARY;
+        telLink.textContent = "+7 705 696 61 63";
+        bookingStatus.appendChild(telLink);
+        bookingStatus.appendChild(doc.createTextNode("."));
+        bookingStatus.classList.add("is-visible");
+      }
+      // Если браузер заблокировал новое окно — открываем WhatsApp в этой же вкладке
+      if (!opened) window.location.href = url;
+    });
+  }
+
+  /* -----------------------------------------------------------------------
+     Мелочи
+     ----------------------------------------------------------------------- */
+  var yearEl = doc.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
