@@ -141,18 +141,7 @@
   var titleEl = doc.querySelector("[data-menu-title]");
   var countEl = doc.querySelector("[data-menu-count]");
   var catNoteEl = doc.querySelector("[data-menu-catnote]");
-  var noticeEl = doc.querySelector("[data-menu-notice]");
-  var noticeTextEl = doc.querySelector("[data-menu-notice-text]");
   var currentCat = categories.length ? categories[0].id : null;
-
-  if (noticeEl && noticeTextEl) {
-    if (MENU.notice) {
-      noticeTextEl.textContent = MENU.notice;
-      noticeEl.hidden = false;
-    } else {
-      noticeEl.hidden = true;
-    }
-  }
 
   function money(value) {
     return numberFormat.format(value) + " ₸";
